@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | LittleStars</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body class="font-nunito bg-gradient-to-b from-pink-50 to-blue-50">
+    <!-- Header/Navigation (Same as index.html) -->
+    <header id="header" class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-star text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-blue-600 font-comic">LittleStars</span>
+                </a>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-500 transition">Home</a>
+                    <a href="shop.html" class="text-gray-700 hover:text-pink-500 transition">Shop</a>
+                    <a href="about.html" class="text-gray-700 hover:text-pink-500 transition">About</a>
+                    <a href="cart.html" class="text-blue-700 font-semibold hover:text-pink-500 transition relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    <a href="./admin/index.html" class="text-blue-700 font-semibold hover:text-pink-500 transition">admin login</a>
+                </nav>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="text-gray-700">Home</a>
+                    <a href="shop.html" class="text-gray-700">Shop</a>
+                    <a href="about.html" class="text-gray-700">About</a>
+                    <a href="cart.html" class="text-blue-700 font-semibold flex items-center">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Cart <span id="mobile-cart-count" class="ml-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Header -->
+    <section class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-blue-800 mb-2 font-comic">Your Shopping Cart</h1>
+        <p class="text-gray-600 mb-8">Review your items and proceed to checkout</p>
+        
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Cart Items -->
+            <div class="lg:w-2/3">
+                <div id="cart-empty" class="hidden bg-white rounded-2xl shadow-lg p-12 text-center">
+                    <div class="w-24 h-24 bg-gradient-to-r from-blue-100 to-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-shopping-cart text-4xl text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4">Your cart is empty</h3>
+                    <p class="text-gray-600 mb-8">Looks like you haven't added any items to your cart yet.</p>
+                    <a href="shop.html" class="inline-block bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl">Continue Shopping</a>
+                </div>
+                
+                <div id="cart-items" class="space-y-6">
+                    <!-- Cart items will be loaded dynamically from app.js -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <div class="flex justify-center">
+                            <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pink-500"></div>
+                        </div>
+                        <p class="text-center mt-4 text-gray-600">Loading cart items...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="lg:w-1/3">
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    <h3 class="text-xl font-bold text-blue-700 mb-6">Order Summary</h3>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Subtotal</span>
+                            <span id="cart-subtotal" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Shipping</span>
+                            <span id="cart-shipping" class="font-semibold">$5.99</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tax</span>
+                            <span id="cart-tax" class="font-semibold">$0.00</span>
+                        </div>
+                        <div class="border-t pt-4 flex justify-between text-lg font-bold">
+                            <span>Total</span>
+                            <span id="cart-total" class="text-blue-700">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-bold text-blue-700 mb-3">Discount Code</h4>
+                        <div class="flex">
+                            <input type="text" id="discount-code" placeholder="Enter code" class="flex-grow border border-blue-200 rounded-l-full py-3 px-4 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                            <button id="apply-discount" class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-bold py-3 px-6 rounded-r-full">Apply</button>
+                        </div>
+                        <p id="discount-message" class="text-sm mt-2 hidden"></p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <a href="checkout.html" id="checkout-btn" class="block bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-3 px-6 rounded-full text-center shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                            Proceed to Checkout
+                        </a>
+                        <a href="shop.html" class="block border-2 border-blue-300 text-blue-600 font-bold py-3 px-6 rounded-full text-center hover:bg-blue-50 transition">
+                            Continue Shopping
+                        </a>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <h4 class="font-bold text-blue-700 mb-3">We Accept</h4>
+                        <div class="flex space-x-4">
+                            <div class="w-12 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                <i class="fab fa-cc-visa text-blue-600"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                <i class="fab fa-cc-mastercard text-red-600"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                <i class="fab fa-cc-amex text-blue-800"></i>
+                            </div>
+                            <div class="w-12 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                <i class="fab fa-cc-paypal text-blue-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-center text-blue-800 mb-10 font-comic">You Might Also Like</h2>
+        <div id="recommended-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Recommended products will be loaded dynamically from app.js -->
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="bg-blue-800 text-white pt-10 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white font-comic">LittleStars</span>
+                    </a>
+                    <p class="text-blue-200">Making childhood magical with comfortable, stylish clothing.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">Home</a></li>
+                        <li><a href="shop.html" class="text-blue-200 hover:text-white">Shop</a></li>
+                        <li><a href="about.html" class="text-blue-200 hover:text-white">About Us</a></li>
+                        <li><a href="cart.html" class="text-blue-200 hover:text-white">My Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Shipping Policy</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">123 Sunshine Street, Happy Town</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">hello@littlestars.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-700 mt-8 pt-6 text-center text-blue-200">
+                <p>&copy; 2023 LittleStars Children's Clothing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

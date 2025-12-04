@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | LittleStars Children's Clothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/custom.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+</head>
+<body class="font-nunito bg-gradient-to-b from-pink-50 to-blue-50">
+    <!-- Header/Navigation (Same as index.html) -->
+    <header id="header" class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-star text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-blue-600 font-comic">LittleStars</span>
+                </a>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-pink-500 transition">Home</a>
+                    <a href="shop.html" class="text-blue-700 font-semibold hover:text-pink-500 transition">Shop</a>
+                    <a href="about.html" class="text-gray-700 hover:text-pink-500 transition">About</a>
+                    <a href="cart.html" class="text-gray-700 hover:text-pink-500 transition relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    <a href="./admin/index.html" class="text-blue-700 font-semibold hover:text-pink-500 transition">admin login</a>
+                </nav>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-blue-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <div class="flex flex-col space-y-3">
+                    <a href="index.html" class="text-gray-700">Home</a>
+                    <a href="shop.html" class="text-blue-700 font-semibold">Shop</a>
+                    <a href="about.html" class="text-gray-700">About</a>
+                    <a href="cart.html" class="text-gray-700 flex items-center">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        Cart <span id="mobile-cart-count" class="ml-2 bg-pink-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shop Header -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold text-blue-800 mb-4 md:mb-0 font-comic">Shop Our Collection</h1>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <select id="sort-by" class="bg-white border border-blue-200 rounded-full py-2 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-300">
+                        <option value="featured">Sort by: Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest Arrivals</option>
+                    </select>
+                </div>
+                <div class="md:hidden">
+                    <button id="filter-button" class="bg-blue-600 text-white px-4 py-2 rounded-full">
+                        <i class="fas fa-filter mr-2"></i> Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex">
+            <!-- Filters Sidebar -->
+            <div id="filters-sidebar" class="hidden md:block w-1/4 pr-8">
+                <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                    <h3 class="text-xl font-bold text-blue-700 mb-4">Categories</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="category-filter mr-3" value="baby" checked>
+                            <span>Newborn & Baby</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="category-filter mr-3" value="toddler" checked>
+                            <span>Toddlers (2-5 Years)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="category-filter mr-3" value="kids" checked>
+                            <span>Kids (6-12 Years)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="checkbox" class="category-filter mr-3" value="accessories" checked>
+                            <span>Accessories</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-blue-700 mb-4">Price Range</h3>
+                    <div class="mb-4">
+                        <input type="range" id="price-range" min="5" max="50" value="50" class="w-full">
+                        <div class="flex justify-between text-sm text-gray-600 mt-1">
+                            <span>$5</span>
+                            <span>$50+</span>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="apply-filters" class="bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-2 px-6 rounded-full">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Filters Overlay -->
+            <div id="mobile-filters" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50">
+                <div class="absolute right-0 top-0 h-full w-3/4 bg-white p-6 overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-blue-700">Filters</h3>
+                        <button id="close-filters" class="text-2xl text-gray-500">&times;</button>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <h3 class="text-lg font-bold text-blue-700 mb-4">Categories</h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter-mobile mr-3" value="baby" checked>
+                                <span>Newborn & Baby</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter-mobile mr-3" value="toddler" checked>
+                                <span>Toddlers (2-5 Years)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter-mobile mr-3" value="kids" checked>
+                                <span>Kids (6-12 Years)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="category-filter-mobile mr-3" value="accessories" checked>
+                                <span>Accessories</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-bold text-blue-700 mb-4">Price Range</h3>
+                        <div class="mb-4">
+                            <input type="range" id="price-range-mobile" min="5" max="50" value="50" class="w-full">
+                            <div class="flex justify-between text-sm text-gray-600 mt-1">
+                                <span>$5</span>
+                                <span>$50+</span>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="apply-filters-mobile" class="bg-gradient-to-r from-pink-500 to-orange-500 text-white font-bold py-2 px-6 rounded-full w-full">Apply Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="w-full md:w-3/4">
+                <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Products will be loaded dynamically from app.js -->
+                    <div class="col-span-full text-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-pink-500 mx-auto"></div>
+                        <p class="mt-4 text-gray-600">Loading products...</p>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div id="pagination" class="flex justify-center mt-12">
+                    <!-- Pagination will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer class="bg-blue-800 text-white pt-10 pb-6 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-pink-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white font-comic">LittleStars</span>
+                    </a>
+                    <p class="text-blue-200">Making childhood magical with comfortable, stylish clothing.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-blue-200 hover:text-white">Home</a></li>
+                        <li><a href="shop.html" class="text-blue-200 hover:text-white">Shop</a></li>
+                        <li><a href="about.html" class="text-blue-200 hover:text-white">About Us</a></li>
+                        <li><a href="cart.html" class="text-blue-200 hover:text-white">My Cart</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Customer Service</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white">Contact Us</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Shipping Policy</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white">Size Guide</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact Info</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">123 Sunshine Street, Happy Town</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-pink-300"></i>
+                            <span class="text-blue-200">hello@littlestars.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-700 mt-8 pt-6 text-center text-blue-200">
+                <p>&copy; 2023 LittleStars Children's Clothing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
